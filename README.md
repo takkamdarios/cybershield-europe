@@ -5,115 +5,119 @@ Lab/demo platform for the fictional organization **EuroTrans Group**.
 
 [![CI](https://github.com/takkamdarios/cybershield-europe/actions/workflows/ci.yml/badge.svg)](https://github.com/takkamdarios/cybershield-europe/actions/workflows/ci.yml)
 
-> This platform supports security operations and governance workflows. It does **not** certify compliance, provide legal advice, or claim production-grade detection from benchmark scores.
+> Supports security operations and governance workflows. Does **not** certify compliance or claim production-grade detection from benchmark scores.
 
 ## Business problem
 
-EuroTrans Group (~3,000 employees, ~150 applications, hybrid infrastructure and suppliers) has fragmented security information. CyberShield Europe centralizes asset visibility, network events, alerts, incidents, risks, control evidence, remediation and executive reporting for CISO, SOC, engineering, compliance, DPO and executive users.
+EuroTrans Group (~3,000 employees, ~150 applications, hybrid infrastructure and suppliers) has fragmented security information. CyberShield Europe centralizes asset visibility, network events, alerts, incidents, risks, control evidence, remediation and executive reporting.
 
-## Features (MVP trajectory)
+## Target users
 
-- Asset inventory with explicit simulation labels
-- Risk register with 5×5 scoring and treatment workflow
-- SOC and CISO dashboards calculated from underlying records
-- Isolated networking lab (reference `10.50.0.0/16`) with segmentation evidence
-- Public dataset detection evaluation (held-out metrics, honest limitations)
-- NIS2 / Belgian CyberFundamentals / GDPR assessment drafts with cited official sources
-- Restricted defensive MCP tools and configurable AI provider abstraction
+CISO, SOC analyst, network/cloud engineer, DevSecOps, application owner, risk manager, compliance officer, DPO, internal auditor, CIO and executives.
+
+## Working capabilities (verified in lab)
+
+- Server-side login (httpOnly cookie via Next.js BFF); PBKDF2 password hashes on API
+- RBAC-protected asset inventory, alerts, incidents, risks and governance drafts
+- SOC workflow: event ingest → alert → investigate/notes → escalate → incident lifecycle → audit
+- CISO risk register with 5×5 matrix, create risk, mitigate/accept treatments
+- Docker Compose: Postgres + API health verified
+- Restricted MCP tool server + mock AI provider (offline)
+
+## Screenshots (live application)
+
+![Login](docs/screenshots/01-login.png)
+
+![SOC dashboard](docs/screenshots/02-soc-dashboard.png)
+
+![Alert investigation](docs/screenshots/03-alerts.png)
+
+![Incidents](docs/screenshots/04-incidents.png)
+
+![CISO dashboard](docs/screenshots/05-ciso.png)
+
+![Risk register / matrix](docs/screenshots/06-risks.png)
+
+![Governance drafts](docs/screenshots/07-governance.png)
+
+![Topology](docs/screenshots/08-topology.png)
+
+![Assets](docs/screenshots/09-assets.png)
 
 ## Stack
 
-- **Frontend:** Next.js, React, TypeScript, Tailwind CSS
-- **Backend:** Python, FastAPI, Pydantic, SQLAlchemy/Alembic (Postgres target; in-memory seed for first slice)
-- **Detection:** pandas / scikit-learn / MLflow where practical
-- **Infra:** Docker Compose, Kubernetes/Helm, optional Azure Terraform
-- **Security CI:** GitHub Actions, Trivy, secret/dependency scanning
+Next.js · React · TypeScript · Tailwind · FastAPI · Pydantic · Docker Compose · Kubernetes manifests · optional Azure Terraform · MCP
 
 ## Architecture
 
-See [docs/architecture.md](docs/architecture.md).
-
 ```mermaid
 flowchart LR
-  UI[Next.js UI] --> API[FastAPI]
-  API --> Store[(Seed / PostgreSQL)]
-  Lab[Isolated lab] --> API
-  MCP[MCP server] --> API
+  Browser --> NextBFF[Next.js BFF + httpOnly cookie]
+  NextBFF --> API[FastAPI RBAC API]
+  API --> Store[(Seed store / Postgres planned)]
+  MCP[MCP tools] --> API
 ```
 
-## Quick start
-
-### Backend
+## Quick start (recommended)
 
 ```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-$env:DEMO_ADMIN_PASSWORD="change-me-local-only"
-$env:SECRET_KEY="dev-only-change-me"
-uvicorn app.main:app --reload --port 8000
+# Terminal 1 — API + Postgres
+cd D:\Project\Project2
+docker compose up -d --build
+
+# Terminal 2 — UI
+cd D:\Project\Project2\frontend
+$env:API_BASE_URL="http://127.0.0.1:8000"
+npm run dev
 ```
 
-Demo users (password from `DEMO_ADMIN_PASSWORD`):
+Or: `.\scripts\start-dev.ps1` then open http://localhost:3000 (or the port Next prints).
+
+Sign in with a lab persona (password comes from API env `DEMO_ADMIN_PASSWORD`, default in Compose: `change-me-local-only`):
 
 - `ciso@eurotrans.example`
 - `soc@eurotrans.example`
 - `risk@eurotrans.example`
-- `net@eurotrans.example`
+- `compliance@eurotrans.example`
 
-### Frontend
+**Never** put the demo password in `NEXT_PUBLIC_*` variables.
+
+### Screenshots
 
 ```powershell
+# with UI running
 cd frontend
-npm install
-$env:NEXT_PUBLIC_API_BASE_URL="http://127.0.0.1:8000"
-$env:NEXT_PUBLIC_DEMO_PASSWORD="change-me-local-only"
-npm run dev
+$env:APP_BASE_URL="http://127.0.0.1:3000"
+$env:DEMO_ADMIN_PASSWORD="change-me-local-only"
+node scripts/capture-screenshots.mjs
 ```
-
-Open http://localhost:3000
 
 ### Tests
 
 ```powershell
 cd backend
 .\.venv\Scripts\Activate.ps1
+$env:DEMO_ADMIN_PASSWORD="lab-password"
 pytest -q
 ```
 
-## Repository layout
+## Known limitations
 
-`frontend/` `backend/` `detection/` `datasets/` `network-lab/` `mcp-server/` `governance/` `infrastructure/` `monitoring/` `powerbi/` `design/` `scripts/` `tests/` `docs/`
+- Application data currently uses an in-memory seed store (Postgres container is up; SQLAlchemy persistence still pending)
+- NetworkPolicy / kind deploy and UNSW-NB15 detection pipeline not yet runtime-verified
+- Terraform modules exist; host CLI validation pending
+- Runtime AI is mock unless external API credentials are configured
+- Figma verification pending
 
 ## Documentation
 
 | Doc | Purpose |
 |-----|---------|
-| [TASKS.md](TASKS.md) | Resume point and daily priorities |
-| [ROADMAP.md](ROADMAP.md) | Phase plan to 12 Jan 2027 |
-| [docs/objectives.md](docs/objectives.md) | 12-objective tracker |
-| [docs/network-topology.md](docs/network-topology.md) | Reference topology |
-| [docs/network-access-matrix.md](docs/network-access-matrix.md) | Expected connectivity |
-| [docs/regulatory-references.md](docs/regulatory-references.md) | Official EU/BE sources |
-| [docs/threat-model.md](docs/threat-model.md) | Trust boundaries |
+| [TASKS.md](TASKS.md) | Next executable tasks |
+| [docs/objectives.md](docs/objectives.md) | Objective tracker |
+| [docs/testing/docker-compose-2026-12-08.md](docs/testing/docker-compose-2026-12-08.md) | Compose evidence |
 | [SECURITY.md](SECURITY.md) | Security policy |
-
-## Screenshots
-
-Screenshots of the running UI will be stored under [docs/screenshots/](docs/screenshots/) after local verification. Design mockups (if any) will be labeled separately from live captures.
-
-## Security & data
-
-- Synthetic / public data only
-- No external network scanning
-- Raw restricted datasets stay out of Git
-- Secrets via `.env` (see `.env.example`)
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
-## AI-assisted development
-
-Implementation is human-directed with AI coding assistance in Cursor (Auto). Application runtime AI is a separate configurable provider and defaults to `mock`.

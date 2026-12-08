@@ -1,30 +1,28 @@
-# TASKS — CyberShield Europe
+﻿# TASKS — CyberShield Europe
 
 Last updated: 2026-12-08 (Europe/Brussels)
 
 ## Current next step (resume here)
 
-1. Confirm Docker engine healthy; `docker compose up --build` and capture `/health` evidence.
-2. Playwright screenshot pack for SOC, incidents, risks, governance, topology, CISO.
-3. Positive/negative NetworkPolicy connectivity tests on local kind/k3d (OBJ-05).
-4. Begin UNSW-NB15 (or licensed equivalent) ingestion + baseline model eval (OBJ-06).
-5. Merge `feature/soc-incident-lifecycle` after CI green.
+1. Merge feature/auth-soc-risk-complete after CI green.
+2. Deploy kind/k3d with NetworkPolicies and run allow/deny connectivity matrix (OBJ-05).
+3. Acquire UNSW-NB15 (or licensed equivalent) and train baseline model (OBJ-06).
+4. Wire SQLAlchemy persistence to Compose Postgres.
+5. Install Terraform CLI and run fmt/init/validate (OBJ-10).
 
-## Completed this session
+## Just completed locally (pending publish)
 
-- [x] Requirements traceability + project audit + PROJECT_STATUS
-- [x] Alerts, events, incident lifecycle APIs + UI
-- [x] NIS2/GDPR deadline engine + governance drafts API/UI
-- [x] Risk treatment PATCH with accept justification
-- [x] K8s NetworkPolicy scaffolds + Terraform Azure reference modules
-- [x] MCP restricted tool server + mock AI provider
-- [x] PR template, Dependabot, CONTRIBUTING, CI secret/k8s jobs
-- [x] Tests: backend 11 passed, MCP 3 passed, frontend build OK
+- Merged PR #4 into develop
+- Removed NEXT_PUBLIC_DEMO_PASSWORD; httpOnly cookie BFF login
+- PBKDF2 hashed demo passwords
+- Event to alert to incident E2E API tests (14 backend tests)
+- Alert workbench + risk 5x5 matrix UI with working actions
+- Startup/stop scripts; Playwright screenshots under docs/screenshots/
+- README updated with live screenshots
+- Real CyberShieldPublisher task installer (window-gated push)
 
-## Blocked / needs manual action
+## Blockers
 
-- **Editor model:** keep **Auto** selected (agent cannot change picker).
-- **Docker engine:** Desktop launched; verify engine before Compose.
-- **Terraform CLI:** not installed — validate after install.
-- **Figma:** verification still pending.
-- **Grok usage dashboard:** requires interactive login.
+- Terraform CLI missing on host
+- Figma auth
+- External AI API credits (mock works)

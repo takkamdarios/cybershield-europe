@@ -1,22 +1,19 @@
-# Objective tracker
+﻿# Objective tracker
 
-Verification rule: an objective counts only when acceptance criteria are implemented, running where applicable, tested and evidenced.
+| # | Objective | Status | Evidence |
+|---|-----------|--------|----------|
+| 1 | Public repo, README, CI, publishing | **Implemented unverified** (near complete) | PR merges, CI green, screenshots in README, publisher install-publish-task |
+| 2 | UI + Figma | Partial | Live UI screenshots; Figma pending |
+| 3 | Auth, RBAC, assets | **Implemented unverified** | Hashed passwords, BFF cookie login, RBAC tests, assets UI/API; persistence still in-memory |
+| 4 | Network lab + topology | Partial | Topology UI + Compose nets; cluster lab pending |
+| 5 | Segmentation tests | Not started | Policies exist only |
+| 6 | Dataset + model | Not started | — |
+| 7 | SOC alerts/incidents | **Verified complete (lab)** | test_soc_e2e_workflow + AlertWorkbench + screenshots 02-04 |
+| 8 | CISO risk treatment | **Verified complete (lab)** | RiskWorkbench matrix/create/treat + API tests + screenshot 06 |
+| 9 | NIS2/CyFun/GDPR | Partial | Deadline engine + drafts UI; deeper CyFun evidence pending |
+| 10 | Terraform validate | Partial | Modules present; CLI missing |
+| 11 | Docker + K8s | Partial | Docker Compose verified; K8s deploy pending |
+| 12 | AI + MCP | Partial | MCP tools + mock AI tested; live model pending |
 
-| # | Objective | Mandatory | Status | Evidence | Blockers |
-|---|-----------|-----------|--------|----------|----------|
-| 1 | Public repository, README, CI, publishing automation | Yes | **Partial** | Public repo; CI green; publisher dry-run + task; Dependabot/PR template added | Screenshots + documented Obj1 closure |
-| 2 | Professional UI + verified Figma | No | Partial | SOC/incidents/governance pages | Figma + screenshots |
-| 3 | Auth, RBAC, asset inventory | No* | Partial | JWT/RBAC tested | Postgres persistence |
-| 4 | Isolated network lab + topology | Yes | Partial | Topology UI + K8s policies + Compose | Live connectivity evidence |
-| 5 | Segmentation positive/negative tests | Yes | Partial | NetworkPolicies authored | Runtime allow/deny tests |
-| 6 | Public dataset + model evaluation | Yes | Not started | — | Dataset license/download |
-| 7 | SOC alert + incident lifecycle | Yes | **Partial** | APIs + tests + UI | E2E demo evidence/screenshots |
-| 8 | CISO risk register + treatment | Yes | **Partial** | Treatment PATCH + accept rule tested | Full UI treatment actions |
-| 9 | NIS2 / CyFun / GDPR workflows + references | Yes | **Partial** | Deadline engine + drafts API/UI | Deeper CyFun control evidence |
-| 10 | Terraform definitions validate | No | Partial | Modules present | Terraform CLI validate |
-| 11 | Docker + local Kubernetes tested | Yes | Partial | Engine running; Compose in progress | Verified health + K8s deploy |
-| 12 | Defensive AI + genuine MCP + evidence | No | Partial | MCP server + mock AI + unit tests | Live AgentSphere integration |
-
-\* Objective 3 is not in the mandatory core list but is required for usable demos.
-
-**Score:** 0/12 verified complete · **Mandatory core complete:** 0/8 · Progress is real but not yet evidenced as complete.
+**Verified completed:** 2/12 (OBJ-07, OBJ-08) = **16.7%**
+**Note:** Verified against functional API + UI lab evidence. Postgres persistence and network/ML remain open.

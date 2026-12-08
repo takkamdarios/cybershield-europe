@@ -1,7 +1,8 @@
-import { fetchWithAuth, type GovernanceAssessment } from "@/lib/api";
+import { fetchBackend } from "@/lib/server-api";
+import type { GovernanceAssessment } from "@/lib/api";
 
 export default async function GovernancePage() {
-  const assessments = await fetchWithAuth<GovernanceAssessment[]>("/api/v1/governance/assessments");
+  const assessments = await fetchBackend<GovernanceAssessment[]>("/api/v1/governance/assessments");
 
   return (
     <div className="space-y-6">

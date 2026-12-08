@@ -1,22 +1,17 @@
 import { StatusPill } from "@/components/StatusPill";
-import { fetchWithAuth, type Asset } from "@/lib/api";
+import { fetchBackend } from "@/lib/server-api";
+import type { Asset } from "@/lib/api";
 
 export default async function AssetsPage() {
-  const assets = await fetchWithAuth<Asset[]>("/api/v1/assets");
-
+  const assets = await fetchBackend<Asset[]>("/api/v1/assets");
   return (
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-semibold text-white">Asset inventory</h1>
-        <p className="mt-2 text-[var(--muted)]">
-          Lab and simulated assets only. Do not treat fictional nodes as monitored production
-          infrastructure.
-        </p>
+        <p className="mt-2 text-[var(--muted)]">Lab and simulated assets only.</p>
       </div>
       {assets.error ? (
-        <p className="rounded-md border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-warning">
-          {assets.error}
-        </p>
+        <p className="rounded-md border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-warning">{assets.error}</p>
       ) : null}
       <div className="overflow-x-auto rounded-xl border border-surface-border bg-surface/80 shadow-panel">
         <table className="min-w-full text-left text-sm">
@@ -36,9 +31,7 @@ export default async function AssetsPage() {
                 <td className="px-5 py-3 text-white">{asset.name}</td>
                 <td className="px-5 py-3">{asset.owner}</td>
                 <td className="px-5 py-3">{asset.environment}</td>
-                <td className="px-5 py-3">
-                  <StatusPill value={asset.status} />
-                </td>
+                <td className="px-5 py-3"><StatusPill value={asset.status} /></td>
               </tr>
             ))}
           </tbody>
