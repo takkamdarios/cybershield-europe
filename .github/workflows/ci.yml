@@ -50,3 +50,26 @@ jobs:
         run: npm run typecheck
       - name: Build
         run: npm run build
+
+  secret-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject committed secret-like filenames
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -E '(^|/)\.env$|\.pem$|credentials\.json$|\.tfstate$'; then
+            echo "Sensitive filenames tracked in git"
+            exit 1
+          fi
+          echo "No sensitive filenames tracked"
+
+  kubernetes-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kubeconform network policies
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project ghcr.io/yannh/kubeconform:v0.6.7 \
+            -summary -ignore-missing-schemas infrastructure/kubernetes/

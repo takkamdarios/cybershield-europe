@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.api import assets, auth, metrics, risks
+from app.api import alerts, assets, auth, events, governance, incidents, metrics, risks
 from app.core.config import get_settings
 from app.schemas.common import HealthResponse
 
@@ -27,6 +27,10 @@ app.add_middleware(
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(assets.router, prefix="/api/v1")
 app.include_router(risks.router, prefix="/api/v1")
+app.include_router(events.router, prefix="/api/v1")
+app.include_router(alerts.router, prefix="/api/v1")
+app.include_router(incidents.router, prefix="/api/v1")
+app.include_router(governance.router, prefix="/api/v1")
 app.include_router(metrics.router, prefix="/api/v1")
 
 

@@ -15,6 +15,8 @@ _DEMO_USERS = {
     "soc@eurotrans.example": Role.SOC_ANALYST,
     "risk@eurotrans.example": Role.RISK_MANAGER,
     "net@eurotrans.example": Role.NETWORK_ENGINEER,
+    "compliance@eurotrans.example": Role.COMPLIANCE_OFFICER,
+    "dpo@eurotrans.example": Role.DPO,
 }
 
 

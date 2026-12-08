@@ -1,9 +1,17 @@
 import { StatusPill } from "@/components/StatusPill";
-import { fetchWithAuth, type Asset, type CisoMetrics } from "@/lib/api";
+import {
+  fetchWithAuth,
+  type CisoMetrics,
+  type NetworkEvent,
+  type SecurityAlert,
+} from "@/lib/api";
 
 export default async function SocDashboardPage() {
   const metrics = await fetchWithAuth<CisoMetrics>("/api/v1/metrics/ciso");
-  const assets = await fetchWithAuth<Asset[]>("/api/v1/assets");
+  const alerts = await fetchWithAuth<SecurityAlert[]>("/api/v1/alerts");
+  const events = await fetchWithAuth<NetworkEvent[]>("/api/v1/events");
+
+  const openAlerts = (alerts.data ?? []).filter((a) => a.status === "new" || a.status === "investigating");
 
   return (
     <div className="space-y-8">
@@ -13,8 +21,8 @@ export default async function SocDashboardPage() {
           Security operations overview
         </h1>
         <p className="max-w-2xl text-[var(--muted)]">
-          Events, alerts and investigations will land here. Current figures are calculated from seeded
-          lab records and are explicitly marked as simulations — not production detections.
+          Metrics are calculated from seeded/lab records. Observation kinds distinguish replay,
+          synthetic and live lab data — not production detections.
         </p>
       </section>
 
@@ -26,10 +34,15 @@ export default async function SocDashboardPage() {
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
+          { label: "Open investigations", value: metrics.data?.open_investigations ?? "—" },
+          { label: "Open incidents", value: metrics.data?.open_incidents ?? "—" },
           { label: "Assets in inventory", value: metrics.data?.asset_count ?? "—" },
-          { label: "Critical / high residual risks", value: metrics.data?.critical_risks ?? "—" },
-          { label: "Overdue treatments", value: metrics.data?.overdue_treatments ?? "—" },
-          { label: "Open investigations", value: metrics.data?.open_investigations ?? 0 },
+          {
+            label: "High/critical alerts",
+            value:
+              (metrics.data?.alerts_by_severity?.high ?? 0) +
+              (metrics.data?.alerts_by_severity?.critical ?? 0),
+          },
         ].map((card) => (
           <div
             key={card.label}
@@ -41,45 +54,51 @@ export default async function SocDashboardPage() {
         ))}
       </section>
 
-      <section className="rounded-xl border border-surface-border bg-surface/80 shadow-panel">
-        <div className="border-b border-surface-border px-5 py-4">
-          <h2 className="font-display text-lg text-white">Recent lab assets</h2>
-          <p className="text-sm text-[var(--muted)]">Reference topology nodes — simulated inventory</p>
+      <section className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-xl border border-surface-border bg-surface/80 shadow-panel">
+          <div className="border-b border-surface-border px-5 py-4">
+            <h2 className="font-display text-lg text-white">Active alerts</h2>
+            <p className="text-sm text-[var(--muted)]">Filterable investigation queue</p>
+          </div>
+          <ul className="divide-y divide-surface-border/80">
+            {openAlerts.map((alert) => (
+              <li key={alert.alert_id} className="px-5 py-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-white">{alert.title}</p>
+                  <StatusPill value={alert.severity} />
+                </div>
+                <p className="mt-1 text-xs text-[var(--muted)]">
+                  {alert.alert_id} · {alert.status} · {alert.observation_kind}
+                  {alert.simulated ? " · simulated" : ""}
+                </p>
+              </li>
+            ))}
+            {!openAlerts.length ? (
+              <li className="px-5 py-6 text-sm text-[var(--muted)]">No open alerts loaded.</li>
+            ) : null}
+          </ul>
         </div>
-        <div className="overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
-            <thead className="text-[var(--muted)]">
-              <tr>
-                <th className="px-5 py-3 font-medium">Name</th>
-                <th className="px-5 py-3 font-medium">Type</th>
-                <th className="px-5 py-3 font-medium">Address</th>
-                <th className="px-5 py-3 font-medium">Status</th>
-                <th className="px-5 py-3 font-medium">Criticality</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(assets.data ?? []).map((asset) => (
-                <tr key={asset.asset_id} className="border-t border-surface-border/80">
-                  <td className="px-5 py-3 text-white">{asset.name}</td>
-                  <td className="px-5 py-3 capitalize">{asset.asset_type}</td>
-                  <td className="px-5 py-3 font-mono text-xs">{asset.ip_or_service_id}</td>
-                  <td className="px-5 py-3">
-                    <StatusPill value={asset.status} />
-                  </td>
-                  <td className="px-5 py-3">
-                    <StatusPill value={asset.criticality} />
-                  </td>
-                </tr>
-              ))}
-              {!assets.data?.length ? (
-                <tr>
-                  <td className="px-5 py-6 text-[var(--muted)]" colSpan={5}>
-                    No asset data yet. Start the API with seed data enabled.
-                  </td>
-                </tr>
-              ) : null}
-            </tbody>
-          </table>
+
+        <div className="rounded-xl border border-surface-border bg-surface/80 shadow-panel">
+          <div className="border-b border-surface-border px-5 py-4">
+            <h2 className="font-display text-lg text-white">Recent network events</h2>
+            <p className="text-sm text-[var(--muted)]">Normalized lab/replay/synthetic events</p>
+          </div>
+          <ul className="divide-y divide-surface-border/80">
+            {(events.data ?? []).map((event) => (
+              <li key={event.event_id} className="px-5 py-4 font-mono text-xs">
+                <p className="text-white">
+                  {event.source} → {event.destination} · {event.protocol}
+                </p>
+                <p className="mt-1 text-[var(--muted)]">
+                  {event.event_type} · {event.observation_kind} · {event.utc_timestamp}
+                </p>
+              </li>
+            ))}
+            {!events.data?.length ? (
+              <li className="px-5 py-6 font-sans text-sm text-[var(--muted)]">No events loaded.</li>
+            ) : null}
+          </ul>
         </div>
       </section>
     </div>

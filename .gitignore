@@ -66,3 +66,7 @@ Thumbs.db
 .publish/
 publisher/
 **/private-schedule*
+
+# Local MCP execution audits
+mcp-server/mcp-audit.jsonl
+**/mcp-audit.jsonl
