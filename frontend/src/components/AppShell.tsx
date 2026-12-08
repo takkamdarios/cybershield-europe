@@ -1,10 +1,11 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const nav = [
   { href: "/", label: "SOC" },
+  { href: "/alerts", label: "Alerts" },
   { href: "/incidents", label: "Incidents" },
   { href: "/ciso", label: "CISO" },
   { href: "/risks", label: "Risks" },
@@ -15,6 +16,18 @@ const nav = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const isLogin = pathname.startsWith("/login");
+
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.push("/login");
+    router.refresh();
+  }
+
+  if (isLogin) {
+    return <main>{children}</main>;
+  }
 
   return (
     <div className="min-h-screen">
@@ -28,24 +41,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               EuroTrans Group · defensive lab platform · metrics from records
             </p>
           </div>
-          <nav aria-label="Primary" className="flex flex-wrap items-center gap-1 sm:gap-2">
-            {nav.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`rounded-md px-3 py-2 text-sm transition ${
-                    active
-                      ? "bg-accent/20 text-white"
-                      : "text-[var(--muted)] hover:bg-white/5 hover:text-white"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+          <div className="flex items-center gap-3">
+            <nav aria-label="Primary" className="flex flex-wrap items-center gap-1 sm:gap-2">
+              {nav.map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`rounded-md px-3 py-2 text-sm transition ${
+                      active
+                        ? "bg-accent/20 text-white"
+                        : "text-[var(--muted)] hover:bg-white/5 hover:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+            <button
+              type="button"
+              onClick={logout}
+              className="rounded-md border border-surface-border px-3 py-2 text-sm text-[var(--muted)] hover:text-white"
+            >
+              Log out
+            </button>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">{children}</main>

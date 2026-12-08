@@ -123,6 +123,20 @@ class NetworkEvent(BaseModel):
     simulated: bool = True
 
 
+class NetworkEventCreate(BaseModel):
+    source: str
+    destination: str
+    protocol: str
+    asset_id: str | None = None
+    event_type: str
+    severity: Severity = "medium"
+    detection_source: str = "manual-ingest"
+    observation_kind: ObservationKind = "synthetic"
+    metadata: dict[str, str] = Field(default_factory=dict)
+    create_alert: bool = True
+    alert_title: str | None = None
+
+
 class SecurityAlert(BaseModel):
     alert_id: str
     organization_id: str

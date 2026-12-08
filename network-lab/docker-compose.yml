@@ -1,0 +1,86 @@
+# Isolated CyberShield reference lab — connectivity proof (not production).
+# Zones map to reference docs; Compose network names are local-only.
+services:
+  gateway:
+    image: nginx:1.27-alpine
+    container_name: cs-lab-gateway
+    networks:
+      cs_gateway:
+        ipv4_address: 10.50.1.10
+      cs_app:
+        ipv4_address: 10.50.2.2
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8088:80"
+
+  app:
+    image: hashicorp/http-echo:1.0
+    container_name: cs-lab-app
+    command: ["-text=freight-booking-api-ok", "-listen=:8080"]
+    networks:
+      cs_app:
+        ipv4_address: 10.50.2.20
+      cs_data:
+        ipv4_address: 10.50.4.20
+
+  db:
+    image: postgres:16-alpine
+    container_name: cs-lab-db
+    environment:
+      POSTGRES_PASSWORD: lab-only
+      POSTGRES_USER: lab
+      POSTGRES_DB: lab
+    networks:
+      cs_data:
+        ipv4_address: 10.50.4.40
+    # Intentionally NOT published to host — private data tier
+
+  monitoring:
+    image: curlimages/curl:8.11.1
+    container_name: cs-lab-monitoring
+    command: ["sleep", "infinity"]
+    networks:
+      cs_monitoring:
+        ipv4_address: 10.50.3.30
+      cs_app:
+        ipv4_address: 10.50.2.30
+
+  tester-app:
+    image: curlimages/curl:8.11.1
+    container_name: cs-lab-tester-app
+    command: ["sleep", "infinity"]
+    networks:
+      cs_app:
+        ipv4_address: 10.50.2.50
+      cs_data:
+        ipv4_address: 10.50.4.50
+
+  tester-external:
+    image: curlimages/curl:8.11.1
+    container_name: cs-lab-tester-ext
+    command: ["sleep", "infinity"]
+    network_mode: bridge
+
+networks:
+  cs_gateway:
+    name: cs_lab_gateway
+    ipam:
+      config:
+        - subnet: 10.50.1.0/24
+  cs_app:
+    name: cs_lab_app
+    ipam:
+      config:
+        - subnet: 10.50.2.0/24
+  cs_monitoring:
+    name: cs_lab_monitoring
+    ipam:
+      config:
+        - subnet: 10.50.3.0/24
+  cs_data:
+    name: cs_lab_data
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.50.4.0/24

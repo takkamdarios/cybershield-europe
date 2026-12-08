@@ -1,8 +1,9 @@
 import { StatusPill } from "@/components/StatusPill";
-import { fetchWithAuth, type Incident } from "@/lib/api";
+import { fetchBackend } from "@/lib/server-api";
+import type { Incident } from "@/lib/api";
 
 export default async function IncidentsPage() {
-  const incidents = await fetchWithAuth<Incident[]>("/api/v1/incidents");
+  const incidents = await fetchBackend<Incident[]>("/api/v1/incidents");
 
   return (
     <div className="space-y-6">
