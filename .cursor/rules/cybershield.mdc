@@ -1,0 +1,16 @@
+---
+description: CyberShield Europe project conventions
+globs:
+  - "**/*"
+---
+
+# CyberShield Europe
+
+- Defensive lab only: no offensive exploits, no external scanning, no real credentials.
+- Prefer incremental diffs; avoid whole-repo rewrites.
+- Mark simulated/seeded/replay data explicitly in APIs and UI.
+- Metrics must be calculated from records — never fabricate detection or compliance scores.
+- Regulatory outputs are drafts with human review; cite official sources with verification dates.
+- Keep raw datasets, secrets, Terraform state and private publisher schedules out of Git.
+- Conventional Commits; do not force-push public history.
+- Application AI uses configurable providers + mock; Cursor Auto is separate from runtime models.

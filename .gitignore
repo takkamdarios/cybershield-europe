@@ -1,0 +1,68 @@
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+**/secrets/**
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+.mlflow/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+
+# Data & ML artifacts (keep raw restricted datasets out of Git)
+datasets/raw/
+datasets/processed/
+detection/artifacts/
+detection/mlruns/
+*.joblib
+*.pkl
+!detection/**/.gitkeep
+
+# Infrastructure state & local cluster
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+!infrastructure/terraform/**/*.tfvars.example
+.kind/
+.minikube/
+.k3d/
+
+# Containers / OS
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Screenshots with unsanitized EXIF may be replaced; keep intentional docs
+*.local.md
+
+# Private scheduling / publisher must never land in this repo
+.publish/
+publisher/
+**/private-schedule*
