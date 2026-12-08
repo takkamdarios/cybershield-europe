@@ -4,35 +4,27 @@ Last updated: 2026-12-08 (Europe/Brussels)
 
 ## Current next step (resume here)
 
-1. Start Docker Desktop; bring up `docker compose` Postgres + API and record health evidence.
-2. Capture sanitized SOC / CISO / risk screenshots into `docs/screenshots/`.
-3. Begin network-lab Phase B scaffolding (NetworkPolicy manifests + access-matrix test harness).
-4. Verify official CyFun/NIS2 pages in more detail for governance module fields.
+1. Confirm Docker engine healthy; `docker compose up --build` and capture `/health` evidence.
+2. Playwright screenshot pack for SOC, incidents, risks, governance, topology, CISO.
+3. Positive/negative NetworkPolicy connectivity tests on local kind/k3d (OBJ-05).
+4. Begin UNSW-NB15 (or licensed equivalent) ingestion + baseline model eval (OBJ-06).
+5. Merge `feature/soc-incident-lifecycle` after CI green.
 
-## In progress (Dec 8–13 window)
+## Completed this session
 
-- [x] Public repository created (`takkamdarios/cybershield-europe`)
-- [x] Project layout, license, security policy, objective tracker stubs
-- [x] Backend FastAPI: health, assets, risk register, audit stub (in-memory seed)
-- [x] Frontend Next.js: design tokens, SOC/CISO/assets/risks/topology shells
-- [x] CI workflow (backend pytest + frontend build)
-- [x] Private Windows publishing controller (outside this repo)
-- [x] Architecture + product requirements docs
-- [x] Learning note for FastAPI + Next.js slice
-- [ ] Docker Compose verified running (Docker Desktop was stopped)
-- [ ] First authentic UI screenshots
+- [x] Requirements traceability + project audit + PROJECT_STATUS
+- [x] Alerts, events, incident lifecycle APIs + UI
+- [x] NIS2/GDPR deadline engine + governance drafts API/UI
+- [x] Risk treatment PATCH with accept justification
+- [x] K8s NetworkPolicy scaffolds + Terraform Azure reference modules
+- [x] MCP restricted tool server + mock AI provider
+- [x] PR template, Dependabot, CONTRIBUTING, CI secret/k8s jobs
+- [x] Tests: backend 11 passed, MCP 3 passed, frontend build OK
 
 ## Blocked / needs manual action
 
-- **Editor model:** confirm **Auto** (Cost/classic Auto if available) is selected in Cursor; agent cannot change the picker.
-- **Grok usage dashboard:** https://grok.com/dashboard requires interactive login — usage not verified by agent.
-- **Terraform CLI:** not installed on host (defer Objective 10 tooling install).
-- **WSL2 docker-desktop:** stopped — start before container/K8s verification.
-- **Figma:** real design verification pending approved Figma MCP or manual export.
-
-## Do not do yet
-
-- Paid Azure `terraform apply` / destroy
-- Public exposure of lab services
-- Purchasing external AI API credits
-- Launching additional Cursor agents without authorization
+- **Editor model:** keep **Auto** selected (agent cannot change picker).
+- **Docker engine:** Desktop launched; verify engine before Compose.
+- **Terraform CLI:** not installed — validate after install.
+- **Figma:** verification still pending.
+- **Grok usage dashboard:** requires interactive login.

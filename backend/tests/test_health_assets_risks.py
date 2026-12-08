@@ -33,6 +33,10 @@ def test_assets_require_auth():
 def test_list_assets_and_risks():
     store.assets.clear()
     store.risks.clear()
+    store.events.clear()
+    store.alerts.clear()
+    store.incidents.clear()
+    store.assessments.clear()
     store._seeded = False
     token = _login()
     headers = {"Authorization": f"Bearer {token}"}
@@ -48,8 +52,18 @@ def test_list_assets_and_risks():
 
 
 def test_rbac_soc_cannot_write_risk():
+    store.assets.clear()
+    store.risks.clear()
+    store.events.clear()
+    store.alerts.clear()
+    store.incidents.clear()
+    store.assessments.clear()
+    store._seeded = False
     token = _login("soc@eurotrans.example")
     headers = {"Authorization": f"Bearer {token}"}
+    # seed via assets read as ciso first
+    ciso = {"Authorization": f"Bearer {_login()}"}
+    assert client.get("/api/v1/assets", headers=ciso).status_code == 200
     response = client.post(
         "/api/v1/risks",
         headers=headers,
@@ -68,6 +82,13 @@ def test_rbac_soc_cannot_write_risk():
 
 
 def test_ciso_metrics_from_records():
+    store.assets.clear()
+    store.risks.clear()
+    store.events.clear()
+    store.alerts.clear()
+    store.incidents.clear()
+    store.assessments.clear()
+    store._seeded = False
     token = _login()
     headers = {"Authorization": f"Bearer {token}"}
     response = client.get("/api/v1/metrics/ciso", headers=headers)
@@ -76,3 +97,4 @@ def test_ciso_metrics_from_records():
     assert body["asset_count"] >= 1
     assert body["simulated"] is True
     assert body["overdue_treatments"] >= 1
+    assert body["open_investigations"] >= 1

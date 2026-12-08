@@ -5,7 +5,7 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.core.security import Principal, require_permission
-from app.schemas.common import Risk, RiskCreate
+from app.schemas.common import Risk, RiskCreate, RiskUpdate
 from app.services.store import store
 
 router = APIRouter(prefix="/risks", tags=["risks"])
@@ -69,3 +69,46 @@ def get_risk(
     if risk is None or risk.organization_id != principal.organization_id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Risk not found")
     return risk
+
+
+@router.patch("/{risk_id}", response_model=Risk)
+def update_risk(
+    risk_id: str,
+    body: RiskUpdate,
+    principal: Annotated[Principal, Depends(require_permission("risks:write"))],
+) -> Risk:
+    store.ensure_seed()
+    risk = store.risks.get(risk_id)
+    if risk is None or risk.organization_id != principal.organization_id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Risk not found")
+
+    if body.treatment == "accept" and not body.acceptance_justification:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="acceptance_justification required when treatment is accept",
+        )
+
+    data = risk.model_dump()
+    if body.treatment is not None:
+        data["treatment"] = body.treatment
+    if body.status is not None:
+        data["status"] = body.status
+    if body.residual_score is not None:
+        data["residual_score"] = body.residual_score
+    if body.evidence is not None:
+        data["evidence"] = body.evidence
+    if body.due_date is not None:
+        data["due_date"] = body.due_date
+    if body.acceptance_justification:
+        existing = data.get("evidence") or ""
+        data["evidence"] = f"{existing}\nAcceptance: {body.acceptance_justification}".strip()
+        data["status"] = "accepted"
+
+    updated = Risk(**data)
+    store.risks[risk_id] = updated
+    store.append_audit(
+        action="risk.update",
+        actor=principal.email,
+        detail={"risk_id": risk_id, "treatment": updated.treatment, "status": updated.status},
+    )
+    return updated

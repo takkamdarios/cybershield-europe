@@ -4,19 +4,19 @@ Verification rule: an objective counts only when acceptance criteria are impleme
 
 | # | Objective | Mandatory | Status | Evidence | Blockers |
 |---|-----------|-----------|--------|----------|----------|
-| 1 | Public repository, README, CI, publishing automation | Yes | **Partial** | Public repo + README + CI + local publisher dry-run | Task Scheduler install + one real auto-publish still pending |
-| 2 | Professional UI + verified Figma | No | Partial | Next.js shell built | Figma verification + screenshots needed |
-| 3 | Auth, RBAC, asset inventory | No* | **Partial** | JWT login, RBAC tests, seeded assets | Postgres persistence pending |
-| 4 | Isolated network lab + topology | Yes | Partial | Docs + topology stub UI | Running lab pending |
-| 5 | Segmentation positive/negative tests | Yes | Not started | Matrix template | Lab required |
-| 6 | Public dataset + model evaluation | Yes | Not started | — | Dataset license verify |
-| 7 | SOC alert + incident lifecycle | Yes | Not started | SOC shell only | — |
-| 8 | CISO risk register + treatment | Yes | **Partial** | Risk API + UI + metrics from records | Treatment workflow + evidence tests |
-| 9 | NIS2 / CyFun / GDPR workflows + references | Yes | Partial | Reference register stub | Workflow UI + deeper BE verify |
-| 10 | Terraform definitions validate | No | Not started | — | Terraform CLI missing |
-| 11 | Docker + local Kubernetes tested | Yes | Partial | Compose + Dockerfile present | Docker Desktop stopped |
-| 12 | Defensive AI + genuine MCP + evidence | No | Not started | MCP README | — |
+| 1 | Public repository, README, CI, publishing automation | Yes | **Partial** | Public repo; CI green; publisher dry-run + task; Dependabot/PR template added | Screenshots + documented Obj1 closure |
+| 2 | Professional UI + verified Figma | No | Partial | SOC/incidents/governance pages | Figma + screenshots |
+| 3 | Auth, RBAC, asset inventory | No* | Partial | JWT/RBAC tested | Postgres persistence |
+| 4 | Isolated network lab + topology | Yes | Partial | Topology UI + K8s policies + Compose | Live connectivity evidence |
+| 5 | Segmentation positive/negative tests | Yes | Partial | NetworkPolicies authored | Runtime allow/deny tests |
+| 6 | Public dataset + model evaluation | Yes | Not started | — | Dataset license/download |
+| 7 | SOC alert + incident lifecycle | Yes | **Partial** | APIs + tests + UI | E2E demo evidence/screenshots |
+| 8 | CISO risk register + treatment | Yes | **Partial** | Treatment PATCH + accept rule tested | Full UI treatment actions |
+| 9 | NIS2 / CyFun / GDPR workflows + references | Yes | **Partial** | Deadline engine + drafts API/UI | Deeper CyFun control evidence |
+| 10 | Terraform definitions validate | No | Partial | Modules present | Terraform CLI validate |
+| 11 | Docker + local Kubernetes tested | Yes | Partial | Engine running; Compose in progress | Verified health + K8s deploy |
+| 12 | Defensive AI + genuine MCP + evidence | No | Partial | MCP server + mock AI + unit tests | Live AgentSphere integration |
 
 \* Objective 3 is not in the mandatory core list but is required for usable demos.
 
-**Score:** 0/12 complete · **Mandatory core complete:** 0/8 · **Forecast:** Phase A scaffolding on track; lab/detection remain critical path.
+**Score:** 0/12 verified complete · **Mandatory core complete:** 0/8 · Progress is real but not yet evidenced as complete.

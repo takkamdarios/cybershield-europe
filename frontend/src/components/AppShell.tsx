@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 
 const nav = [
   { href: "/", label: "SOC" },
+  { href: "/incidents", label: "Incidents" },
   { href: "/ciso", label: "CISO" },
-  { href: "/topology", label: "Topology" },
   { href: "/risks", label: "Risks" },
+  { href: "/governance", label: "Governance" },
+  { href: "/topology", label: "Topology" },
   { href: "/assets", label: "Assets" },
 ];
 
